@@ -15,6 +15,15 @@
                 <p><br/><br/></p>
                 <div style="height:8px"></div>
                 <h:form id="articulos">
+                    <h:panelGroup layout="block" styleClass="catalogo-controles">
+                        <h:outputLabel for="filtro" value="Buscar: "/>
+                        <h:inputText id="filtro" value="#{oConsArticulos.filtro}" maxlength="50"/>
+                        <h:commandButton class="submit2" value="Filtrar" action="#{oConsArticulos.filtrar}"/>
+                        <h:commandButton class="submit2" value="Limpiar" action="#{oConsArticulos.filtrar}">
+                            <f:setPropertyActionListener target="#{oConsArticulos.filtro}" value=""/>
+                        </h:commandButton>
+                        <h:outputText value=" #{oConsArticulos.totalResultados} resultado(s)"/>
+                    </h:panelGroup>
                     <h:dataTable value="#{oConsArticulos.lista}" var="oArt" border="1" width="650px" styleClass="tablaCreada">
                         <h:column>
                             <h:panelGrid columns="1" width="650px" columnClasses="articulo">
@@ -91,14 +100,15 @@
                             <h:outputText class="txtDescripcion" value="#{oArt.descripcion}"/>
                         </h:column>
                     </h:dataTable>
-                    <tr>
-                        <td id="boton" colspan="6" align="right">
+                    <h:panelGroup layout="block" id="boton">
+                        <h:commandButton class="submit2" value="Anterior" action="#{oConsArticulos.anterior}" disabled="#{oConsArticulos.primeraPagina}"/>
+                        <h:outputText value=" Página #{oConsArticulos.paginaMostrada} de #{oConsArticulos.totalPaginas} "/>
+                        <h:commandButton class="submit2" value="Siguiente" action="#{oConsArticulos.siguiente}" disabled="#{oConsArticulos.ultimaPagina}"/>
                         <h:commandButton class="submit2" value="Enviar" rendered="#{oIdentificado.cliente}"/>
-                        </td>
                         <h:commandButton class="submit2" value="Agregar" action="articuloEdicion" rendered="#{oIdentificado.administrador}">
                             <f:setPropertyActionListener target="#{oEdicion.ope}" value="insertar" rendered="#{oIdentificado.administrador}"/>
                         </h:commandButton>
-                    </tr>
+                    </h:panelGroup>
                 </h:form>
                 <div style="height:10px"></div>
                 <div style="height:15px; width: 100%"></div>
