@@ -15,11 +15,11 @@ La aplicación se compila con `--release 17`, por lo que su bytecode es compatib
 
 La configuración actual de la aplicación se encuentra en `src/java/modelo/AccesoDatos.java`:
 
-| Parámetro | Valor |
-| --- | --- |
-| URL | `jdbc:postgresql://localhost/tiendasw` |
-| Usuario | `usrtiendasw` |
-| Contraseña | `usrtiendasw` |
+| Parámetro  | Valor                                  |
+| ---------- | -------------------------------------- |
+| URL        | `jdbc:postgresql://localhost/tiendasw` |
+| Usuario    | `usrtiendasw`                          |
+| Contraseña | `usrtiendasw`                          |
 
 Crear la base de datos y ejecutar los scripts desde la raíz de este módulo:
 
@@ -50,9 +50,8 @@ target/proyecto-uii-2.0.0.war
 Definir la ruta de instalación de GlassFish y desplegar el WAR:
 
 ```bash
-export GLASSFISH_HOME=/ruta/a/glassfish8/glassfish
 $GLASSFISH_HOME/bin/asadmin start-domain
-$GLASSFISH_HOME/bin/asadmin deploy --force --contextroot proyecto-uii target/proyecto-uii-2.0.0.war
+$GLASSFISH_HOME/bin/asadmin deploy --force /proyecto-uii/target/proyecto-uii-2.0.0.war
 ```
 
 Abrir la aplicación en:
@@ -71,9 +70,9 @@ $GLASSFISH_HOME/bin/asadmin undeploy proyecto-uii
 
 El script de carga crea una cuenta de administrador:
 
-| Usuario | Contraseña | Rol |
-| --- | --- | --- |
-| `admin` | `123456` | Administrador |
+| Usuario | Contraseña | Rol           |
+| ------- | ---------- | ------------- |
+| `admin` | `123456`   | Administrador |
 
 La cuenta permite iniciar sesión y realizar las operaciones de alta, modificación y baja lógica de artículos. El catálogo puede consultarse sin iniciar sesión.
 
